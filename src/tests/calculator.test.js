@@ -1,44 +1,82 @@
 const { add, subtract, multiply, divide } = require('../calculator');
 
 describe('add', () => {
-  test('2 + 3 = 5', () => expect(add(2, 3)).toBe(5));
-  test('números negativos', () => expect(add(-2, -3)).toBe(-5));
-  test('positivo com negativo', () => expect(add(5, -8)).toBe(-3));
-  test('zero é o elemento neutro', () => expect(add(7, 0)).toBe(7));
-  test('decimais', () => expect(add(0.5, 0.25)).toBeCloseTo(0.75));
-  test('0.1 + 0.2 com precisão de ponto flutuante', () => expect(add(0.1, 0.2)).toBeCloseTo(0.3));
-  test('números grandes', () => expect(add(1e15, 1e15)).toBe(2e15));
+  test.each([
+    [2, 3, 5],
+    [10, -4, 6],
+    [-2, -3, -5],
+    [5, -8, -3],
+    [7, 0, 7],
+    [0, 0, 0],
+    [1e15, 1e15, 2e15],
+  ])('adiciona %p + %p', (a, b, expected) => {
+    expect(add(a, b)).toBe(expected);
+  });
+
+  test('soma decimais com precisão', () => {
+    expect(add(0.5, 0.25)).toBeCloseTo(0.75);
+    expect(add(0.1, 0.2)).toBeCloseTo(0.3);
+  });
 });
 
 describe('subtract', () => {
-  test('10 - 4 = 6', () => expect(subtract(10, 4)).toBe(6));
-  test('resultado negativo', () => expect(subtract(3, 5)).toBe(-2));
-  test('subtrair número negativo', () => expect(subtract(5, -3)).toBe(8));
-  test('subtrair zero', () => expect(subtract(9, 0)).toBe(9));
-  test('número menos ele mesmo é zero', () => expect(subtract(4.5, 4.5)).toBe(0));
-  test('decimais', () => expect(subtract(1.5, 0.25)).toBeCloseTo(1.25));
+  test.each([
+    [10, 4, 6],
+    [3, 5, -2],
+    [5, -3, 8],
+    [9, 0, 9],
+    [0, 9, -9],
+    [4.5, 4.5, 0],
+  ])('subtrai %p - %p', (a, b, expected) => {
+    expect(subtract(a, b)).toBe(expected);
+  });
+
+  test('subtrai números decimais com precisão', () => {
+    expect(subtract(1.5, 0.25)).toBeCloseTo(1.25);
+  });
 });
 
 describe('multiply', () => {
-  test('45 * 2 = 90', () => expect(multiply(45, 2)).toBe(90));
-  test('multiplicar por zero', () => expect(multiply(123, 0)).toBe(0));
-  test('multiplicar por um', () => expect(multiply(8, 1)).toBe(8));
-  test('negativo * negativo = positivo', () => expect(multiply(-4, -3)).toBe(12));
-  test('negativo * positivo = negativo', () => expect(multiply(-4, 3)).toBe(-12));
-  test('decimais', () => expect(multiply(0.5, 0.5)).toBeCloseTo(0.25));
+  test.each([
+    [45, 2, 90],
+    [123, 0, 0],
+    [0, 123, 0],
+    [8, 1, 8],
+    [-4, -3, 12],
+    [-4, 3, -12],
+    [4, -3, -12],
+  ])('multiplica %p * %p', (a, b, expected) => {
+    expect(multiply(a, b)).toBe(expected);
+  });
+
+  test('multiplica números decimais com precisão', () => {
+    expect(multiply(0.5, 0.5)).toBeCloseTo(0.25);
+  });
 });
 
 describe('divide', () => {
-  test('20 / 5 = 4', () => expect(divide(20, 5)).toBe(4));
-  test('resultado decimal', () => expect(divide(1, 4)).toBe(0.25));
-  test('resultado negativo', () => expect(divide(-10, 2)).toBe(-5));
-  test('negativo / negativo = positivo', () => expect(divide(-10, -2)).toBe(5));
-  test('zero dividido por número é zero', () => expect(divide(0, 5)).toBe(0));
-  test('dividir por um', () => expect(divide(7, 1)).toBe(7));
-  test('divisão por zero lança erro', () => {
-    expect(() => divide(10, 0)).toThrow('Divisão por zero não é permitida.');
+  test.each([
+    [20, 5, 4],
+    [1, 4, 0.25],
+    [-10, 2, -5],
+    [-10, -2, 5],
+    [10, -2, -5],
+    [0, 5, 0],
+    [7, 1, 7],
+    [7, -1, -7],
+  ])('divide %p / %p', (a, b, expected) => {
+    expect(divide(a, b)).toBe(expected);
   });
+
+  test('divide decimais com precisão', () => {
+    expect(divide(0.75, 0.25)).toBeCloseTo(3);
+  });
+
+  test.each([0, -0])('lança erro ao dividir por %p', (divisor) => {
+    expect(() => divide(10, divisor)).toThrow('Divisão por zero não é permitida.');
+  });
+
   test('0 / 0 lança erro', () => {
-    expect(() => divide(0, 0)).toThrow('Divisão por zero');
+    expect(() => divide(0, 0)).toThrow('Divisão por zero não é permitida.');
   });
 });
