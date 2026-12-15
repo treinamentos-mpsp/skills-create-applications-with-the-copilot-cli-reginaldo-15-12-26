@@ -1,4 +1,12 @@
-const { add, subtract, multiply, divide } = require('../calculator');
+const {
+  add,
+  subtract,
+  multiply,
+  divide,
+  modulo,
+  power,
+  squareRoot,
+} = require('../calculator');
 
 describe('add', () => {
   test.each([
@@ -78,5 +86,77 @@ describe('divide', () => {
 
   test('0 / 0 lança erro', () => {
     expect(() => divide(0, 0)).toThrow('Divisão por zero não é permitida.');
+  });
+});
+
+describe('modulo', () => {
+  test.each([
+    [5, 2, 1],
+    [10, 3, 1],
+    [10, 5, 0],
+    [2, 5, 2],
+    [0, 7, 0],
+    [-5, 2, -1],
+    [5, -2, 1],
+  ])('%p %% %p = %p', (a, b, expected) => {
+    expect(modulo(a, b)).toBe(expected);
+  });
+
+  test('módulo com decimais', () => {
+    expect(modulo(5.5, 2)).toBeCloseTo(1.5);
+  });
+
+  test.each([0, -0])('lança erro ao calcular módulo por %p', (divisor) => {
+    expect(() => modulo(5, divisor)).toThrow('Módulo por zero não é permitido.');
+  });
+});
+
+describe('power', () => {
+  test.each([
+    [2, 3, 8],
+    [5, 2, 25],
+    [7, 1, 7],
+    [9, 0, 1],
+    [0, 0, 1],
+    [0, 5, 0],
+    [-2, 3, -8],
+    [-2, 2, 4],
+    [2, -2, 0.25],
+  ])('%p ^ %p = %p', (base, exponent, expected) => {
+    expect(power(base, exponent)).toBe(expected);
+  });
+
+  test('expoente fracionário (raiz)', () => {
+    expect(power(16, 0.5)).toBe(4);
+  });
+
+  test('base negativa com expoente fracionário resulta em NaN', () => {
+    expect(power(-4, 0.5)).toBeNaN();
+  });
+
+  test('resultado muito grande é Infinity', () => {
+    expect(power(10, 1000)).toBe(Infinity);
+  });
+});
+
+describe('squareRoot', () => {
+  test.each([
+    [16, 4],
+    [25, 5],
+    [1, 1],
+    [0, 0],
+    [0.25, 0.5],
+  ])('√%p = %p', (n, expected) => {
+    expect(squareRoot(n)).toBe(expected);
+  });
+
+  test('raiz de número não quadrado perfeito', () => {
+    expect(squareRoot(2)).toBeCloseTo(1.41421356);
+  });
+
+  test.each([-1, -16, -0.5])('lança erro para número negativo %p', (n) => {
+    expect(() => squareRoot(n)).toThrow(
+      'Raiz quadrada de número negativo não é permitida.'
+    );
   });
 });
