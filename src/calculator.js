@@ -5,10 +5,10 @@
  * Uso: node src/calculator.js <operação> <a> <b>
  *
  * Operações suportadas:
- *   add       - adição        (a + b)
- *   subtract  - subtração     (a - b)
- *   multiply  - multiplicação (a * b)
- *   divide    - divisão       (a / b), erro se b for zero
+ *   add       - adição (addition)             (a + b)
+ *   subtract  - subtração (subtraction)       (a - b)
+ *   multiply  - multiplicação (multiplication) (a * b)
+ *   divide    - divisão (division)            (a / b), erro se b for zero
  *
  * Exemplos:
  *   node src/calculator.js add 2 3        # 5
@@ -17,22 +17,22 @@
  *   node src/calculator.js divide 10 2    # 5
  */
 
-// Adição
+// Adição (addition)
 function add(a, b) {
   return a + b;
 }
 
-// Subtração
+// Subtração (subtraction)
 function subtract(a, b) {
   return a - b;
 }
 
-// Multiplicação
+// Multiplicação (multiplication)
 function multiply(a, b) {
   return a * b;
 }
 
-// Divisão (lança erro em caso de divisão por zero)
+// Divisão (division; lança erro em caso de divisão por zero)
 function divide(a, b) {
   if (b === 0) {
     throw new Error('Divisão por zero não é permitida.');
